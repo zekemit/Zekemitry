@@ -58,11 +58,11 @@ for (const f of files) {
     }
   } else if ([".png", ".jpg", ".jpeg", ".webp", ".avif"].includes(ext)) {
     const meta = await sharp(f).metadata();
-    if (meta.exif) findings.push(`${f}: image carries EXIF metadata (strip GPS/camera data)`);
+    if (meta.exif || meta.xmp || meta.iptc) findings.push(`${f}: image carries ${["EXIF", "XMP", "IPTC"].filter((k) => meta[k.toLowerCase()]).join("/")} metadata (strip GPS/camera data)`);
   }
 }
 
-if (!deny.length) console.warn("privacy-scan: PRIVACY_DENYLIST is empty (set it as a CI secret: school name, client names)");
+if (!deny.length) console.warn("privacy-scan: PRIVACY_DENYLIST is empty (set it as a CI secret: street, client names; not the approved school/club names)");
 if (findings.length) {
   console.error(`privacy-scan: ${findings.length} finding(s)\n` + findings.map((x) => `  - ${x}`).join("\n"));
   process.exit(1);

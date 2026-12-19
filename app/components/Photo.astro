@@ -1,0 +1,16 @@
+---
+import type { photos } from "../lib/content";
+
+type PhotoSet = (typeof photos)[keyof typeof photos];
+interface Props { photo: PhotoSet; sizes: string; class?: string }
+const { photo, sizes, class: cls = "" } = Astro.props;
+const srcset = (ext: string) => photo.widths.map((w) => `${photo.base}-${w}.${ext} ${w}w`).join(", ");
+const w = photo.fallback;
+const h = Math.round(w * photo.ratio);
+---
+<figure class:list={["photo", cls]}>
+  <picture>
+    <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+    <img src={`${photo.base}-${w}.webp`} srcset={srcset("webp")} sizes={sizes} width={w} height={h} loading="lazy" decoding="async" alt={photo.alt} />
+  </picture>
+</figure>

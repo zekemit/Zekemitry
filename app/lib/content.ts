@@ -1,7 +1,8 @@
 /**
  * Single source of truth for every public fact on the site.
  * Only facts from the approved Phase 1 dossier. No invented metrics, dates, links or quotes.
- * Privacy filter: no handicap number, school name, client names, pricing, phone, street address.
+ * Privacy filter: no handicap number, client names, pricing, phone, street address, campus or rink details.
+ * Owner-approved on 2026-12-19: school name (Shady Side Academy) and club team (Pittsburgh Vengeance).
  */
 export const person = {
   name: "Zeke Mitry",
@@ -10,6 +11,8 @@ export const person = {
   email: "zeke@innocloud.com",
   linkedin: "https://www.linkedin.com/in/zekemitry",
   role: "Founder & Lead Engineer, InnoCloud Web Studio",
+  school: "Shady Side Academy",
+  club: "Pittsburgh Vengeance",
   claim: "I build things that hold up.",
   description:
     "Zeke Mitry builds websites and systems software, wrote Trained to Be Obsolete, and competes in golf, hockey and cross country. Based in Pittsburgh, PA.",
@@ -88,3 +91,21 @@ export const nav = [
   { id: "book", label: "Book" },
   { id: "athletics", label: "Athletics" },
 ] as const;
+
+/** Responsive photo sets in public/media (built by scripts/build-photos.mjs: metadata-free, resize only). */
+export const photos = {
+  portrait: {
+    base: "/media/zeke-mitry-portrait",
+    widths: [400, 800, 1200],
+    fallback: 800,
+    ratio: 1,
+    alt: "Zeke Mitry in a navy blazer and blue tie",
+  },
+  hockey: {
+    base: "/media/zeke-mitry-hockey",
+    widths: [480, 960, 1440],
+    fallback: 960,
+    ratio: 3 / 4,
+    alt: "Zeke Mitry on the ice wearing a Pittsburgh Vengeance Hockey jersey",
+  },
+} as const;

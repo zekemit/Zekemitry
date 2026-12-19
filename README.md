@@ -32,13 +32,19 @@ npm run deploy:preview      # needs CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID
 
 ## Privacy rules (enforced in CI)
 
-No home address, phone, school name, handicap index, client names, pricing, internal hosts or health telemetry. External links only to innocloud.com, mac.innocloud.net and LinkedIn. Contact is `mailto:` only.
+No home address, phone, handicap index, client names, pricing, internal hosts, campus/rink details or health telemetry. Approved by the owner: school name (Shady Side Academy) and club team (Pittsburgh Vengeance), so neither may appear in `PRIVACY_DENYLIST`. External links only to innocloud.com, mac.innocloud.net and LinkedIn. Contact is `mailto:` only.
 
-Set the repo secret `PRIVACY_DENYLIST` (comma-separated: school name, street, client names). It stays out of git and the scan fails the build on any match.
+Set the repo secret `PRIVACY_DENYLIST` (comma-separated: street, client names, anything else that must never ship; not the approved school/club names). It stays out of git and the scan fails the build on any match.
 
-## Adding photos (launch-later slots)
+## Photos
 
-Headshot (hero/connect), book cover (replaces the CSS book), one golf action shot. Rules: own or commissioned only, no school crests or uniforms with school names, strip EXIF (`sharp` does this by default), export AVIF + WebP at 720/1440 into `public/media/`, set `width`/`height`. The privacy scan fails on EXIF.
+Portrait (Thesis) and hockey action shot (Athletics) are served from `public/media/zeke-mitry-{portrait,hockey}-<w>.{avif,webp}`. Originals never enter the repo: keep them outside it and run
+
+```bash
+node scripts/build-photos.mjs --portrait <path/to/portrait.jpg> --hockey <path/to/hockey.jpg>
+```
+
+The script only resizes (and crops the hockey shot to 4:3). No grading, retouching or generative edits. Sharp drops all metadata (EXIF, XMP, IPTC, GPS, device tags, timestamps) and the script re-reads every output to prove it. `tests/photos.spec.ts` and `privacy-scan` fail the build if any derivative carries metadata or if a raw original (`IMG_*`, HEIC, camera JPEG) is tracked or shipped. Own or commissioned photos only; no school crests.
 
 ## Deploy
 

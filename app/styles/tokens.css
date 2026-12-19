@@ -218,7 +218,10 @@
   --book-pages: #ececee;
   --book-pages-line: #d9d9de;
 
-  --radius-4: 28px; /* device and browser frames */
+  --photo-ring-light: rgb(0 0 0 / 0.08); /* hairline that separates a near-white photo from #fff / #fbfbfd / #f5f5f7 */
+  --photo-ring-dark: rgb(255 255 255 / 0.12); /* same job on #000 / #0a0a0c */
+
+  --radius-4: 28px; /* device, browser and photo frames */
   --header-h: 3.25rem; /* 52px bar */
   --container-max: 75rem;
   --layer-step: 80px; /* Mac layer deck: 68px row + 12px gap */
@@ -230,6 +233,7 @@
   --color-ink: var(--ink-light-1);
   --color-ink-muted: var(--ink-light-2);
   --color-hairline: var(--hairline-light);
+  --color-photo-ring: var(--photo-ring-light);
   --color-control-border: var(--control-border-light);
   --accent: var(--accent-on-light);
   --accent-hover: var(--accent-on-light-hover);
@@ -245,6 +249,7 @@
   --color-ink: var(--ink-dark-1);
   --color-ink-muted: var(--ink-dark-2);
   --color-hairline: var(--hairline-dark);
+  --color-photo-ring: var(--photo-ring-dark);
   --color-control-border: var(--control-border-dark);
   --accent: var(--accent-on-dark);
   --accent-hover: var(--accent-on-dark-hover);
