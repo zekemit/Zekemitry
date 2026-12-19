@@ -1,0 +1,267 @@
+/* file: app/styles/tokens.css
+ * [MERGE_FROM_PHASE_2_ON_MAC] Working reconstruction of 02-governing-rules/tokens.css.
+ * The verbatim Phase 2 file (134 canonical tokens, diff-verified against tokens.ts) lives on the Mac
+ * and was not inside studio-design-hub-phase3.zip. This file carries every token name the 10 Phase 3
+ * blueprints reference, so builds and qa-gate.ts run today. Replace this file AND references/tokens.ts
+ * with the Phase 2 originals, then run `npx tsx scripts/tokens-parity.ts` (must print "parity OK").
+ * Values marked [BP] are stated in a Phase 3 blueprint; every other value is [INFERRED].
+ */
+
+/* Registered colour tokens: the only custom properties @keyframes may animate (R-MOTION-09). */
+@property --color-canvas { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --color-surface-1 { syntax: "<color>"; inherits: true; initial-value: #f5f5f7; }
+@property --color-surface-2 { syntax: "<color>"; inherits: true; initial-value: #ebebef; }
+@property --color-ink { syntax: "<color>"; inherits: true; initial-value: #1d1d1f; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #1d1d1f; }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+
+:root {
+  color-scheme: light dark;
+
+  /* Neutral ramp (R-COLOR-02 canvases read --neutral-0 as the light canvas) */
+  --neutral-0: #ffffff; /* [BP] read as CANVAS_LIGHT by lib/cms/schema.ts; must stay #rrggbb */
+  --neutral-50: #f5f5f7;
+  --neutral-100: #ebebef;
+  --neutral-300: #c7c7cc;
+  --neutral-500: #76767b;
+  --neutral-600: #5e5e63;
+  --neutral-800: #2c2c2e;
+  --neutral-900: #1d1d1f;
+  --neutral-950: #0b0b0c;
+
+  /* Semantic colour layer (R-COLOR-01: literals live only in this file) */
+  --color-canvas: var(--neutral-0);
+  --color-surface-1: var(--neutral-50);
+  --color-surface-2: var(--neutral-100);
+  --color-ink: var(--neutral-900);
+  --color-ink-muted: var(--neutral-600); /* 6.4:1 on canvas */
+  --color-hairline: var(--neutral-100);
+  --color-control-border: var(--neutral-500); /* [BP] R-COLOR-08 control borders >= 3:1 (4.5:1 here) */
+  --color-danger: #b42318; /* 6.5:1 on canvas, state only (R-COLOR-10) */
+  --color-success: #126b39;
+  --accent: var(--neutral-900);
+  --accent-ink: var(--neutral-0);
+  --accent-hover: var(--neutral-800);
+
+  /* Elevation ladder (R-BAN-05: box-shadow only from these) */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.06);
+  --elevation-2: 0 4px 12px rgb(0 0 0 / 0.08);
+  --elevation-3: 0 12px 32px rgb(0 0 0 / 0.12);
+  --focus-ring: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-ink);
+
+  /* Type: 8-step fluid scale (R-TYPE-01), bands (R-TYPE-02..04), weights (R-TYPE-07) */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-features-display: "ss01" 1, "cv11" 1;
+  --step--1: clamp(0.8125rem, 0.79rem + 0.11vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --step-1: clamp(1.1875rem, 1.1rem + 0.36vw, 1.4375rem);
+  --step-2: clamp(1.4375rem, 1.28rem + 0.65vw, 1.875rem);
+  --step-3: clamp(1.75rem, 1.5rem + 1.07vw, 2.5rem);
+  --step-4: clamp(2.125rem, 1.74rem + 1.61vw, 3.25rem);
+  --step-5: clamp(2.5rem, 1.92rem + 2.5vw, 4.25rem);
+  --step-6: clamp(3rem, 2.07rem + 3.93vw, 5.75rem);
+  --weight-body: 400;
+  --weight-ui: 500;
+  --weight-display: 600;
+  --leading-body: 1.55;
+  --leading-heading: 1.15;
+  --leading-display: 1.05;
+  --leading-tight: 0.98;
+  --leading-tension: 0.9;
+  --tracking-body: 0em;
+  --tracking-heading: -0.012em;
+  --tracking-display: -0.022em; /* [BP] asserted by tests/typography.spec.ts at > 640px */
+  --tracking-display-compact: -0.011em; /* [BP] R-TYPE-09, re-pointed at <= 640px */
+  --tracking-tension: -0.045em;
+  --tracking-slide-2: -0.012em;
+  --tracking-slide-3: -0.017em;
+  --tracking-slide-4: -0.021em;
+  --tracking-slide-5: -0.025em;
+  --tracking-slide-6: -0.028em;
+  --measure-prose: 65ch;
+  --measure-narrow: 34rem;
+
+  /* Space: 4px static ladder + fluid section rhythm (R-GRID-04) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-section: clamp(4rem, 2.6rem + 6vw, 8rem);
+  --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
+  --container-max: 80rem;
+  --header-h: 4rem; /* [BP] read in rem by lib/scroll-engine.ts and base.css scroll-padding-top */
+
+  /* Radius (R-GRID-09) and z-index ladder (R-GRID-10) */
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 16px;
+  --radius-pill: 999px;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+
+  /* Touch (R-MOBILE-02/03) */
+  --tap-min: 44px; /* [BP] targets >= 44px at 375 */
+  --tap-primary: 48px; /* [BP] Tier 1 primary >= 48px */
+
+  /* Motion: 3 easings (R-MOTION-01), duration bands (R-MOTION-02), staggers (R-MOTION-03) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-instant: 100ms;
+  --dur-ui: 200ms;
+  --dur-exit: 160ms;
+  --dur-state-slow: 400ms;
+  --dur-reveal: 670ms; /* [BP] the reveal blueprint's RED case reads 0.67s */
+  --dur-scene: 1000ms;
+  --stagger: 60ms;
+  --stagger-carousel: 40ms;
+  --stagger-max: 360ms;
+  --reveal-distance: 24px; /* [BP] parsed with parseFloat() by lib/scenes/scrub-scenes.ts */
+
+  /* Scroll scenes (R-MOTION-07, R-MOBILE-09) */
+  --pin-min: 150vh; /* [BP] */
+  --pin-max: 300vh; /* [BP] */
+  --pin-max-compact: 200vh; /* [BP] */
+}
+
+/* Dark canvases (R-COLOR-02/03) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: var(--neutral-950);
+    --color-surface-1: #161618;
+    --color-surface-2: #1f1f22;
+    --color-ink: var(--neutral-50);
+    --color-ink-muted: #a1a1a6; /* 7.6:1 on dark canvas */
+    --color-hairline: #2c2c2e;
+    --color-control-border: #7c7c80; /* 4.7:1 on dark canvas */
+    --color-danger: #ff7a6b;
+    --color-success: #4cd387;
+    --accent: var(--neutral-50);
+    --accent-ink: var(--neutral-900);
+    --accent-hover: var(--neutral-300);
+    --elevation-1: 0 1px 2px rgb(0 0 0 / 0.5);
+    --elevation-2: 0 4px 12px rgb(0 0 0 / 0.55);
+    --elevation-3: 0 12px 32px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Compact (<= 640px): halved display tracking (R-TYPE-09) */
+@media (max-width: 640px) {
+  :root {
+    --tracking-display: var(--tracking-display-compact);
+  }
+}
+
+/* Reduced motion: vestibular motion collapses, UI feedback stays (R-MOTION-12, R-LAW-09) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-reveal: 0ms;
+    --dur-scene: 0ms;
+    --dur-state-slow: 0ms;
+    --stagger: 0ms;
+    --stagger-carousel: 0ms;
+    --stagger-max: 0ms;
+    --reveal-distance: 0px;
+  }
+}
+
+/* =============================================================================================
+ * PROJECT LAYER: zekemitry.com (Phase 1 approved design system)
+ * Colour literals stay in this file (R-COLOR-01). Contrast ratios computed, re-verified by axe in the gate.
+ * Sections are art-directed light / obsidian surfaces, NOT switched by prefers-color-scheme: each
+ * [data-surface] re-points the semantic layer above, so the OS theme never changes a chapter.
+ * ============================================================================================= */
+:root {
+  --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-features-display: "kern" 1, "cv05" 1;
+
+  --surface-light-0: #ffffff;
+  --surface-light-1: #fbfbfd;
+  --surface-light-2: #f5f5f7;
+  --surface-dark-0: #000000;
+  --surface-dark-1: #0a0a0c;
+  --surface-dark-2: #161618;
+  --surface-dark-3: #232326;
+
+  --ink-light-1: #1d1d1f; /* 16:1 on #fbfbfd */
+  --ink-light-2: #6e6e73; /* 4.9:1 on #fbfbfd, 4.7:1 on #f5f5f7, 5.1:1 on #fff */
+  --ink-dark-1: #f5f5f7; /* 19:1 on #000 */
+  --ink-dark-2: #a1a1a6; /* 8.2:1 on #000, 7.0:1 on #161618 */
+
+  --hairline-light: #d2d2d7;
+  --hairline-dark: #2c2c2e;
+  --control-border-light: #86868b; /* 3.5:1 on #fbfbfd (R-COLOR-08 >= 3:1) */
+  --control-border-dark: #6e6e73; /* 4.1:1 on #000 */
+
+  --accent-on-light: #0066cc; /* 5.3:1 on #fbfbfd */
+  --accent-on-light-hover: #0058b0;
+  --accent-on-dark: #2997ff; /* 7.0:1 on #000, 6.0:1 on #161618 */
+  --accent-on-dark-hover: #5cafff;
+  --success-on-dark: #30d158; /* 9.0:1 on #161618, state only (R-COLOR-10) */
+
+  --nav-bg: rgb(22 22 24 / 0.78); /* translucent obsidian bar (static blur, never animated) */
+  --nav-bg-solid: #161618;
+  --book-cover: #111113;
+  --book-cover-ink: #f5f5f7;
+  --book-cover-muted: #a1a1a6;
+  --book-pages: #ececee;
+  --book-pages-line: #d9d9de;
+
+  --radius-4: 28px; /* device and browser frames */
+  --header-h: 3.25rem; /* 52px bar */
+  --container-max: 75rem;
+  --layer-step: 80px; /* Mac layer deck: 68px row + 12px gap */
+}
+
+/* Surface switch: one attribute re-points the whole semantic layer for a section. */
+[data-surface^="light"] {
+  color-scheme: light;
+  --color-ink: var(--ink-light-1);
+  --color-ink-muted: var(--ink-light-2);
+  --color-hairline: var(--hairline-light);
+  --color-control-border: var(--control-border-light);
+  --accent: var(--accent-on-light);
+  --accent-hover: var(--accent-on-light-hover);
+  --accent-ink: var(--surface-light-0);
+  --color-surface-1: var(--surface-light-2);
+  --color-surface-2: var(--surface-light-0);
+}
+[data-surface="light-0"] { --color-canvas: var(--surface-light-0); --color-surface-1: var(--surface-light-2); }
+[data-surface="light-1"] { --color-canvas: var(--surface-light-1); }
+[data-surface="light-2"] { --color-canvas: var(--surface-light-2); --color-surface-1: var(--surface-light-0); }
+[data-surface^="dark"] {
+  color-scheme: dark;
+  --color-ink: var(--ink-dark-1);
+  --color-ink-muted: var(--ink-dark-2);
+  --color-hairline: var(--hairline-dark);
+  --color-control-border: var(--control-border-dark);
+  --accent: var(--accent-on-dark);
+  --accent-hover: var(--accent-on-dark-hover);
+  --accent-ink: var(--surface-dark-0);
+  --color-surface-1: var(--surface-dark-2);
+  --color-surface-2: var(--surface-dark-3);
+  --color-success: var(--success-on-dark);
+}
+[data-surface="dark-0"] { --color-canvas: var(--surface-dark-0); }
+[data-surface="dark-1"] { --color-canvas: var(--surface-dark-1); }
+
+/* Size-matched fallback so the Inter swap causes no layout shift (CLS < 0.01). */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}

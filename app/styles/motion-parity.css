@@ -1,0 +1,18 @@
+/* Static story is the default (R-MOTION-12). Motion layers render only when the browser supports
+ * scroll-driven animations AND the visitor has not asked for reduced motion. Media queries apply
+ * live, so switching to reduce mid-scroll tears motion down with no JS engine to stop (R-LAW-09). */
+[data-scene-motion] { display: none; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scene-motion] { display: block; }
+    [data-scene-static] { display: none; }
+    html:focus-within { scroll-behavior: smooth; }
+  }
+}
+
+/* L1 (R-MOBILE-09): the third scene renders its static equivalent at <= 640px. */
+@media (max-width: 640px) {
+  [data-scene][data-scene-priority="3"] [data-scene-motion] { display: none; }
+  [data-scene][data-scene-priority="3"] [data-scene-static] { display: block; }
+}

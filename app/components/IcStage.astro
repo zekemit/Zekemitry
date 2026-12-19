@@ -1,0 +1,34 @@
+---
+import { innocloud } from "../lib/content";
+import Odometer from "./Odometer.astro";
+interface Props { motion?: boolean }
+const { motion = false } = Astro.props;
+---
+<div class="container ic-grid">
+  <figure class="browser">
+    <div class="browser-bar" aria-hidden="true">
+      <span class="browser-dots"><i></i><i></i><i></i></span>
+      <span class="browser-url t-mono">innocloud.com</span>
+    </div>
+    <picture>
+      <source type="image/avif" srcset="/media/innocloud-fold-720.avif 720w, /media/innocloud-fold-1440.avif 1440w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 60vw, 680px" />
+      <img src="/media/innocloud-fold-1440.webp" srcset="/media/innocloud-fold-720.webp 720w, /media/innocloud-fold-1440.webp 1440w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 60vw, 680px" width="1440" height="788" loading="lazy" decoding="async" alt="The innocloud.com home page, headed: Custom websites engineered to last." />
+    </picture>
+  </figure>
+  <div class="ic-metrics">
+    <p class="t-eyebrow">Lighthouse, measured on innocloud.com</p>
+    <ul class="lh-list">
+      {innocloud.lighthouse.map((m) => (
+        <li class="lh-row">
+          <span class="lh-label">{m.label}{m.qualifier && <span class="muted"> {m.qualifier}</span>}</span>
+          {motion ? <Odometer value={m.value} /> : <span class="metric-value num">{m.value}</span>}
+        </li>
+      ))}
+    </ul>
+    <ul class="spec-grid">
+      {innocloud.specs.map((s) => (
+        <li class="spec"><span class="spec-value num">{s.value}</span><span class="spec-label">{s.label}</span></li>
+      ))}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+// Assets-only Worker: no Worker script, public pages never run code ($0/mo, no request billing).
+// _headers and robots.txt are emitted per SITE_ENV by scripts/emit-env-files.mjs; deploy with the
+// matching build: `npm run deploy:preview` / `npm run deploy:production`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zekemitry-preview",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "zeke.innocloud.net", "custom_domain": true }],
+  "env": {
+    "preview": {
+      "name": "zekemitry-preview",
+      "routes": [{ "pattern": "zeke.innocloud.net", "custom_domain": true }]
+    },
+    // Not deployed until launch. www -> apex is a Cloudflare Redirect Rule (301), not code.
+    "production": {
+      "name": "zekemitry",
+      "routes": [
+        { "pattern": "zekemitry.com", "custom_domain": true },
+        { "pattern": "www.zekemitry.com", "custom_domain": true }
+      ]
+    }
+  }
+}

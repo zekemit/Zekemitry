@@ -1,0 +1,10 @@
+---
+/** Rolling digits driven by scroll (transform only). Screen readers get the plain value. */
+interface Props { value: string }
+const { value } = Astro.props;
+const chars = value.split("");
+const cells = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+---
+<span class="metric-value num odo"><span class="sr-only">{value}</span><span class="odo-digits" aria-hidden="true">{chars.map((c) => /\d/.test(c)
+  ? <span class="odo-col" data-d={c}><span class="odo-strip">{cells.map((n) => <span>{n}</span>)}</span></span>
+  : <span>{c}</span>)}</span></span>

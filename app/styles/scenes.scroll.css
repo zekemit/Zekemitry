@@ -1,0 +1,128 @@
+/* Scroll-driven scenes (R-MOTION-06..09, R-MOBILE-09). The ONLY file where `linear` is allowed:
+ * scroll position is the easing. Native CSS scroll timelines run on the compositor; there is no JS
+ * scroll engine and no scroll listener. Everything here is opt-in: no support or `reduce` means the
+ * designed still in motion-parity.css. Animated properties: transform, opacity, clip-path only. */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-ic { view-timeline: --ic block; }
+    .scene-mac { view-timeline: --mac block; }
+    .scene-book { view-timeline: --book block; }
+
+    /* ============ Desktop and tablet: CSS sticky pins, 150-300vh tracks (R-MOTION-07) ============ */
+    @media (min-width: 641px) and (min-height: 560px) {
+      [data-scene] { block-size: clamp(var(--pin-min), var(--scene-track, 250vh), var(--pin-max)); }
+      .scene-ic { --scene-track: 260vh; }
+      .scene-mac { --scene-track: 280vh; }
+      .scene-book { --scene-track: 200vh; }
+      [data-scene] > [data-scene-motion] { block-size: 100%; }
+      [data-scene-stage] {
+        position: sticky;
+        inset-block-start: 0;
+        block-size: 100svh;
+        overflow: clip;
+        display: grid;
+        align-items: center;
+        padding-block: calc(var(--header-h) + var(--space-5)) var(--space-5);
+      }
+
+      /* Scene 1: frame settles, scorecard slides in, digits roll, specs clip in */
+      .scene-ic .browser { animation: ic-frame linear both; animation-timeline: --ic; animation-range: contain 0% contain 36%; }
+      .scene-ic .ic-metrics { animation: slide-in linear both; animation-timeline: --ic; animation-range: contain 34% contain 50%; }
+      .scene-ic .odo-strip { animation: odo-roll linear both; animation-timeline: --ic; animation-range: contain 40% contain 68%; }
+      .scene-ic .lh-row:nth-child(2) .odo-strip { animation-range: contain 43% contain 71%; }
+      .scene-ic .lh-row:nth-child(3) .odo-strip { animation-range: contain 46% contain 74%; }
+      .scene-ic .lh-row:nth-child(4) .odo-strip { animation-range: contain 49% contain 77%; }
+      .scene-ic .lh-row:nth-child(5) .odo-strip { animation-range: contain 52% contain 80%; }
+      .scene-ic .spec { animation: clip-down linear both; animation-timeline: --ic; animation-range: contain 66% contain 78%; }
+      .scene-ic .spec:nth-child(2) { animation-range: contain 69% contain 81%; }
+      .scene-ic .spec:nth-child(3) { animation-range: contain 72% contain 84%; }
+      .scene-ic .spec:nth-child(4) { animation-range: contain 75% contain 87%; }
+      .scene-ic .spec:nth-child(5) { animation-range: contain 78% contain 90%; }
+
+      /* Scene 2: the foundation first, then each layer rises out of the stack; checks print */
+      .scene-mac .layer { animation: deck linear both; animation-timeline: --mac; }
+      .scene-mac .layer:nth-child(1) { --d: 4; animation-range: contain 22% contain 40%; }
+      .scene-mac .layer:nth-child(2) { --d: 3; animation-range: contain 16% contain 33%; }
+      .scene-mac .layer:nth-child(3) { --d: 2; animation-range: contain 10% contain 26%; }
+      .scene-mac .layer:nth-child(4) { --d: 1; animation-range: contain 4% contain 18%; }
+      .scene-mac .layer:nth-child(5) { --d: 0; animation: none; position: relative; z-index: var(--z-raised); }
+      .scene-mac .terminal { animation: rise linear both; animation-timeline: --mac; animation-range: contain 36% contain 46%; }
+      .scene-mac .tl { animation: clip-right linear both; animation-timeline: --mac; animation-range: contain 44% contain 54%; }
+      .scene-mac .tl:nth-child(2) { animation-range: contain 50% contain 60%; }
+      .scene-mac .tl:nth-child(3) { animation-range: contain 56% contain 66%; }
+      .scene-mac .tl:nth-child(4) { animation-range: contain 62% contain 72%; }
+      .scene-mac .tl:nth-child(5) { animation-range: contain 68% contain 78%; }
+      .scene-mac .tl:nth-child(6) { animation-range: contain 74% contain 84%; }
+      .scene-mac .mac-next { animation: rise linear both; animation-timeline: --mac; animation-range: contain 84% contain 94%; }
+
+      /* Scene 3: the book turns from its spine to its cover, then the argument arrives line by line */
+      .scene-book .book { animation: book-turn linear both; animation-timeline: --book; animation-range: contain 0% contain 48%; }
+      .scene-book .book-sub { animation: clip-down linear both; animation-timeline: --book; animation-range: contain 38% contain 56%; }
+      .scene-book .book-sub2 { animation: clip-down linear both; animation-timeline: --book; animation-range: contain 48% contain 64%; }
+      .scene-book .book-thesis { animation: clip-down linear both; animation-timeline: --book; animation-range: contain 58% contain 76%; }
+      .scene-book .book-meta { animation: clip-down linear both; animation-timeline: --book; animation-range: contain 70% contain 86%; }
+    }
+
+    /* ============ Compact (<= 640px or short landscape): no pins, no sticky traps (R-MOBILE-09) ============
+     * Tracks collapse to their content; layers animate against the scene's own view timeline. */
+    @media (max-width: 640px), (max-height: 559px) {
+      .scene-ic .browser { animation: settle linear both; animation-timeline: --ic; animation-range: entry 10% entry 80%; }
+      .scene-ic .ic-metrics > .t-eyebrow { animation: rise linear both; animation-timeline: --ic; animation-range: cover 20% cover 34%; }
+      .scene-ic .odo-strip { animation: odo-roll linear both; animation-timeline: --ic; animation-range: cover 28% cover 52%; }
+      .scene-ic .spec { animation: clip-down linear both; animation-timeline: --ic; animation-range: cover 44% cover 62%; }
+
+      .scene-mac .layer { animation: rise linear both; animation-timeline: --mac; animation-range: cover 4% cover 16%; }
+      .scene-mac .layer:nth-child(2) { animation-range: cover 8% cover 20%; }
+      .scene-mac .layer:nth-child(3) { animation-range: cover 12% cover 24%; }
+      .scene-mac .layer:nth-child(4) { animation-range: cover 16% cover 28%; }
+      .scene-mac .layer:nth-child(5) { animation-range: cover 20% cover 32%; }
+      .scene-mac .tl { animation: clip-right linear both; animation-timeline: --mac; animation-range: cover 36% cover 46%; }
+      .scene-mac .tl:nth-child(2) { animation-range: cover 38% cover 48%; }
+      .scene-mac .tl:nth-child(3) { animation-range: cover 40% cover 50%; }
+      .scene-mac .tl:nth-child(4) { animation-range: cover 42% cover 52%; }
+      .scene-mac .tl:nth-child(5) { animation-range: cover 44% cover 54%; }
+      .scene-mac .tl:nth-child(6) { animation-range: cover 46% cover 56%; }
+      .scene-mac .mac-next { animation: rise linear both; animation-timeline: --mac; animation-range: cover 52% cover 66%; }
+
+      .scene-book .book { animation: book-turn linear both; animation-timeline: --book; animation-range: entry 0% cover 45%; }
+    }
+  }
+}
+
+@keyframes ic-frame {
+  from { transform: translateX(22%) scale(0.84); }
+  to { transform: none; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(var(--space-7)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes odo-roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(var(--end) * -1em)); }
+}
+@keyframes clip-down {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes clip-right {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--reveal-distance)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes settle {
+  from { transform: scale(0.92); }
+  to { transform: none; }
+}
+@keyframes deck {
+  from { transform: translateY(calc(var(--d) * var(--layer-step))) scale(calc(1 - var(--d) * 0.015)); }
+  to { transform: none; }
+}
+@keyframes book-turn {
+  from { transform: rotateY(64deg); }
+  to { transform: rotateY(16deg); }
+}

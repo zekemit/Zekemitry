@@ -1,0 +1,18 @@
+/* One reveal recipe (R-MOTION-05). Hidden state exists only when JS runs AND motion is allowed:
+ * no-JS and reduce both render the final state. The transition lives on the revealed state only, so
+ * arming (adding .js after first paint) hides instantly and each element transitions exactly once. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+  .js [data-reveal].is-revealed {
+    transition:
+      opacity var(--dur-reveal) var(--ease-out),
+      transform var(--dur-reveal) var(--ease-out);
+  }
+  .js [data-reveal]:nth-child(2).is-revealed { transition-delay: calc(var(--stagger) * 1); }
+  .js [data-reveal]:nth-child(3).is-revealed { transition-delay: calc(var(--stagger) * 2); }
+  .js [data-reveal]:nth-child(4).is-revealed { transition-delay: calc(var(--stagger) * 3); }
+  .js [data-reveal]:nth-child(n + 5).is-revealed { transition-delay: calc(var(--stagger) * 4); }
+}
