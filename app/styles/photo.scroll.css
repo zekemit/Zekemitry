@@ -1,0 +1,18 @@
+/* Athletics photo drift. One restrained, scroll-linked transform on the image inside its clipped frame
+ * (native CSS timeline, no JS, compositor only). The image is scaled up so the drift never exposes an
+ * edge. Unsupported browsers and `prefers-reduced-motion: reduce` get the plain, still photo. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-action { view-timeline: --ath-photo block; }
+    .photo-action img {
+      animation: photo-drift linear both;
+      animation-timeline: --ath-photo;
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes photo-drift {
+  from { transform: scale(1.08) translateY(-3%); }
+  to { transform: scale(1.08) translateY(3%); }
+}

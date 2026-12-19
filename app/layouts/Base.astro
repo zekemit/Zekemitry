@@ -5,6 +5,7 @@ import "../styles/reveal.css";
 import "../styles/motion-parity.css";
 import "../styles/site.css";
 import "../styles/scenes.scroll.css";
+import "../styles/photo.scroll.css";
 import { person, links } from "../lib/content";
 
 interface Props { title: string; description: string; path?: string }
@@ -20,8 +21,10 @@ const jsonLd = {
       "@id": `${origin}/#person`,
       name: person.name,
       url: `${origin}/`,
+      image: new URL("/media/zeke-mitry-portrait-1200.webp", origin).href,
       email: `mailto:${person.email}`,
       jobTitle: "Founder & Lead Engineer",
+      affiliation: { "@type": "EducationalOrganization", name: person.school },
       worksFor: { "@type": "Organization", name: "InnoCloud Web Studio", url: links.innocloud },
       address: { "@type": "PostalAddress", addressLocality: person.locality, addressRegion: person.region, addressCountry: "US" },
       sameAs: [links.linkedin],

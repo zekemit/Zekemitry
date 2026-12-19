@@ -120,9 +120,18 @@ cite { font-style: normal; }
 
 /* ---------- Thesis ---------- */
 .thesis { padding-block: var(--space-section); }
-.thesis-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: end; }
-.thesis-head { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: var(--space-4); }
-.thesis-body { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: var(--space-7); }
+.thesis-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-7); align-items: start; }
+.thesis-head { grid-column: 6 / -1; grid-row: 1; display: flex; flex-direction: column; gap: var(--space-4); }
+.thesis-body { grid-column: 6 / -1; grid-row: 2; display: flex; flex-direction: column; gap: var(--space-7); }
+.photo-portrait { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+
+/* Photo frame: rounded, with an inset hairline so a near-white photo separates from light and dark surfaces. */
+.photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-4); background: var(--color-surface-1); }
+.photo::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-4); border: 1px solid var(--color-photo-ring); pointer-events: none; }
+.photo picture { display: block; block-size: 100%; }
+.photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center top; }
+.photo-portrait { aspect-ratio: 1; }
+.photo-action { aspect-ratio: 4 / 3; }
 .ledger { display: flex; flex-direction: column; }
 .ledger-row {
   display: grid;
@@ -133,7 +142,8 @@ cite { font-style: normal; }
 }
 .ledger-row dt { padding-block-start: 0.2em; }
 @media (max-width: 1024px) {
-  .thesis-head, .thesis-body { grid-column: 1 / -1; }
+  .thesis-head, .thesis-body, .photo-portrait { grid-column: 1 / -1; grid-row: auto; }
+  .photo-portrait { inline-size: min(100%, 22rem); }
 }
 @media (max-width: 640px) {
   .ledger-row { grid-template-columns: 1fr; gap: var(--space-1); }
@@ -347,10 +357,12 @@ cite { font-style: normal; }
 }
 
 /* ---------- Chapter 4: Athletics ---------- */
-.ath-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); margin-block-start: var(--space-8); }
+.ath-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-8); align-items: start; margin-block-start: var(--space-8); }
 .ath-golf, .ath-row { display: flex; flex-direction: column; gap: var(--space-3); padding-block-start: var(--space-5); border-block-start: 1px solid var(--color-hairline); }
-.ath-golf { grid-column: 1 / span 7; }
-.ath-side { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: var(--space-8); }
+.ath-golf { grid-column: 1 / span 7; grid-row: 1; }
+.photo-action { grid-column: 9 / span 4; grid-row: 1; }
+.ath-hockey { grid-column: 1 / span 7; grid-row: 2; }
+.ath-xc { grid-column: 9 / span 4; grid-row: 2; }
 .ath-copy { max-inline-size: 32rem; }
 .loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin-block-start: var(--space-5); counter-reset: none; }
 .loop-step {
@@ -366,8 +378,9 @@ cite { font-style: normal; }
 .loop-detail { font-size: var(--step--1); line-height: 1.4; }
 .loop-repeat { margin-block-start: var(--space-1); }
 @media (max-width: 1024px) {
-  .ath-golf, .ath-side { grid-column: 1 / -1; }
-  .ath-side { gap: var(--space-6); }
+  .ath-grid { row-gap: var(--space-6); }
+  .ath-golf, .photo-action, .ath-hockey, .ath-xc { grid-column: 1 / -1; grid-row: auto; }
+  .photo-action { inline-size: min(100%, 28rem); }
 }
 @media (max-width: 640px) {
   .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
