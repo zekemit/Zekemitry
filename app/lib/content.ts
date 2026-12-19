@@ -94,10 +94,10 @@ export const nav = [
 
 /** Responsive photo sets in public/media (built by scripts/build-photos.mjs: metadata-free, resize only). */
 export const photos = {
-  portrait: {
-    base: "/media/zeke-mitry-portrait",
-    widths: [400, 800, 1200],
-    fallback: 800,
+  avatar: {
+    base: "/media/zeke-mitry-avatar",
+    widths: [240, 480, 800],
+    fallback: 480,
     ratio: 1,
     alt: "Zeke Mitry in a navy blazer and blue tie",
   },

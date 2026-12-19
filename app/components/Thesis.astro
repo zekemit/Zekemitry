@@ -1,6 +1,5 @@
 ---
-import Photo from "./Photo.astro";
-import { person, photos } from "../lib/content";
+import { person } from "../lib/content";
 ---
 <section class="thesis" data-surface="light-2" aria-labelledby="thesis-title">
   <div class="container thesis-grid">
@@ -8,7 +7,6 @@ import { person, photos } from "../lib/content";
       <p class="t-eyebrow">Operating principle</p>
       <h2 id="thesis-title" class="t-display">Make more than you take.</h2>
     </div>
-    <Photo class="photo-portrait" photo={photos.portrait} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 22rem, 384px" />
     <div class="thesis-body">
       <p class="t-lead">I build software, write, and compete. The method stays the same: ship it, measure it, keep what works, and let it compound.</p>
       <dl class="ledger">

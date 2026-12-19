@@ -2,7 +2,7 @@
  * Photo + identity content invariants. Run after `npm run build:both`.
  * - every exported photo is metadata-free (EXIF, XMP, IPTC, ICC, GPS, device tags)
  * - raw/unstripped originals (IMG_*, HEIC, camera JPEGs) never reach git or a build
- * - the portrait/hockey markup keeps its alt text, explicit size and lazy loading (no CLS, no LCP surprise)
+ * - hero avatar: explicit size, eager + high priority (it is the desktop LCP); hockey: explicit size, lazy
  * - Person JSON-LD carries the portrait + school affiliation and stays free of address/phone
  */
 import { test, expect } from "@playwright/test";
@@ -23,7 +23,7 @@ const photoFiles = (dir: string) => readdirSync(join(dir, "media")).filter((f) =
 
 test("source tree: derivatives exist and are metadata-free", async () => {
   const files = photoFiles("public");
-  expect(files.length, "12 derivatives: 2 photos x 3 widths x avif+webp").toBe(12);
+  expect(files.length, "avatar 3 widths x avif+webp, hockey 3 x 2, JSON-LD portrait 1").toBe(13);
   for (const f of files) {
     const m = await sharp(f).metadata();
     expect({ f, exif: !!m.exif, xmp: !!m.xmp, iptc: !!m.iptc, icc: !!m.icc, ps: !!m.tifftagPhotoshop }).toEqual({ f, exif: false, xmp: false, iptc: false, icc: false, ps: false });
@@ -46,7 +46,7 @@ for (const [env, b] of Object.entries(builds)) {
     test("built photos are metadata-free and no raw originals shipped", async () => {
       expect(existsSync(join(b.dir, "index.html")), `${b.dir} missing: run npm run build:both`).toBe(true);
       const files = photoFiles(b.dir);
-      expect(files.length).toBe(12);
+      expect(files.length).toBe(13);
       for (const f of files) {
         const m = await sharp(f).metadata();
         expect(!!(m.exif || m.xmp || m.iptc || m.icc), f).toBe(false);
@@ -55,18 +55,22 @@ for (const [env, b] of Object.entries(builds)) {
       expect(all(b.dir).filter((f) => /IMG_\d+|\.heic$|\.heif$|\.jpe?g$/i.test(f))).toEqual([]);
     });
 
-    test("photo markup: alt, explicit size, lazy below the fold", () => {
+    test("photo markup: alt, explicit size, loading strategy", () => {
       const imgs = [...html().matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((t) => t.includes("zeke-mitry-"));
       expect(imgs.length).toBe(2);
       for (const t of imgs) {
         expect(t).toMatch(/\swidth="\d+"/);
         expect(t).toMatch(/\sheight="\d+"/);
-        expect(t).toContain('loading="lazy"');
         expect(t).toContain('decoding="async"');
-        expect(t).not.toContain("fetchpriority");
       }
-      expect(imgs.some((t) => t.includes(`alt="${PORTRAIT_ALT}"`))).toBe(true);
-      expect(imgs.some((t) => t.includes(`alt="${HOCKEY_ALT}"`))).toBe(true);
+      const avatar = imgs.find((t) => t.includes("zeke-mitry-avatar-"))!;
+      expect(avatar).toContain(`alt="${PORTRAIT_ALT}"`);
+      expect(avatar).toContain('loading="eager"');
+      expect(avatar).toContain('fetchpriority="high"');
+      const hockey = imgs.find((t) => t.includes("zeke-mitry-hockey-"))!;
+      expect(hockey).toContain(`alt="${HOCKEY_ALT}"`);
+      expect(hockey).toContain('loading="lazy"');
+      expect(hockey).not.toContain("fetchpriority");
     });
 
     test("school and club copy, no handicap, no schedule or numbers", () => {

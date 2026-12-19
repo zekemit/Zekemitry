@@ -97,6 +97,31 @@ cite { font-style: normal; }
   align-items: stretch;
 }
 .hero-grid { display: flex; flex-direction: column; }
+
+/* Circular portrait. Phone/tablet: compact avatar above the eyebrow (profile header).
+ * Desktop: large circle balancing the name, vertically centred on the copy block. Static: it can be the
+ * LCP element on desktop, so it never animates. Inset hairline keeps the near-white backdrop off #fbfbfd. */
+.hero-top { display: flex; flex-direction: column; align-items: flex-start; }
+.avatar {
+  position: relative;
+  flex: none;
+  inline-size: 6.5rem;
+  aspect-ratio: 1;
+  margin: 0 0 var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-1);
+}
+.avatar::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-pill); border: 1px solid var(--color-photo-ring); pointer-events: none; }
+.avatar picture, .avatar img { display: block; inline-size: 100%; block-size: 100%; }
+.avatar img { object-fit: cover; }
+@media (min-width: 641px) and (max-width: 1024px) {
+  .avatar { inline-size: 8rem; }
+}
+@media (min-width: 1025px) {
+  .hero-top { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: var(--space-8); }
+  .avatar { inline-size: clamp(17.5rem, 26vw, 24rem); margin: 0; }
+}
 .hero-eyebrow { margin-block-end: var(--space-4); }
 .hero-claim { color: var(--color-ink-muted); max-inline-size: 13ch; margin-block-start: var(--space-3); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); margin-block: var(--space-7) var(--space-8); }
@@ -120,17 +145,15 @@ cite { font-style: normal; }
 
 /* ---------- Thesis ---------- */
 .thesis { padding-block: var(--space-section); }
-.thesis-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-7); align-items: start; }
-.thesis-head { grid-column: 6 / -1; grid-row: 1; display: flex; flex-direction: column; gap: var(--space-4); }
-.thesis-body { grid-column: 6 / -1; grid-row: 2; display: flex; flex-direction: column; gap: var(--space-7); }
-.photo-portrait { grid-column: 1 / span 4; grid-row: 1 / span 2; }
+.thesis-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); align-items: end; }
+.thesis-head { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: var(--space-4); }
+.thesis-body { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: var(--space-7); }
 
 /* Photo frame: rounded, with an inset hairline so a near-white photo separates from light and dark surfaces. */
 .photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-4); background: var(--color-surface-1); }
 .photo::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-4); border: 1px solid var(--color-photo-ring); pointer-events: none; }
 .photo picture { display: block; block-size: 100%; }
 .photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center top; }
-.photo-portrait { aspect-ratio: 1; }
 .photo-action { aspect-ratio: 4 / 3; }
 .ledger { display: flex; flex-direction: column; }
 .ledger-row {
@@ -142,8 +165,7 @@ cite { font-style: normal; }
 }
 .ledger-row dt { padding-block-start: 0.2em; }
 @media (max-width: 1024px) {
-  .thesis-head, .thesis-body, .photo-portrait { grid-column: 1 / -1; grid-row: auto; }
-  .photo-portrait { inline-size: min(100%, 22rem); }
+  .thesis-head, .thesis-body { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .ledger-row { grid-template-columns: 1fr; gap: var(--space-1); }
