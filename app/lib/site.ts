@@ -3,6 +3,8 @@
  * 1. Arms [data-reveal] (R-MOTION-05): IntersectionObserver, threshold 0.2, trigger-once.
  *    Only when JS runs AND motion is allowed; reduce and no-JS keep the final state.
  * 2. Marks the nav link of the chapter in view with aria-current (attribute, never style).
+ * 3. Re-points the nav bar's data-surface to the section under it (light hero, dark chapters). Attribute only;
+ *    without JS the bar stays on the light surface the page opens on.
  */
 const root = document.documentElement;
 const motionOk = matchMedia("(prefers-reduced-motion: no-preference)").matches;
@@ -43,4 +45,29 @@ if (navLinks.size && "IntersectionObserver" in window) {
     const section = document.getElementById(id);
     if (section) spy.observe(section);
   });
+}
+
+const bar = document.querySelector<HTMLElement>("[data-nav]");
+if (bar && "IntersectionObserver" in window) {
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-surface]")].filter((el) => el !== bar);
+  let surfaceIo: IntersectionObserver | undefined;
+  const watchSurface = () => {
+    surfaceIo?.disconnect();
+    // A 1px band at the bar's vertical centre: exactly one section is ever in it, so the bar follows what is under it.
+    const mid = Math.floor(bar.offsetHeight / 2);
+    const bottom = Math.max(0, innerHeight - mid - 1);
+    surfaceIo = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const next = (e.target as HTMLElement).dataset.surface;
+          if (next && bar.dataset.surface !== next) bar.dataset.surface = next;
+        }
+      },
+      { rootMargin: `-${mid}px 0px -${bottom}px 0px` },
+    );
+    sections.forEach((el) => surfaceIo!.observe(el));
+  };
+  watchSurface();
+  addEventListener("resize", watchSurface);
 }

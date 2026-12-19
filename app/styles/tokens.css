@@ -210,8 +210,10 @@
   --accent-on-dark-hover: #5cafff;
   --success-on-dark: #30d158; /* 9.0:1 on #161618, state only (R-COLOR-10) */
 
-  --nav-bg: rgb(22 22 24 / 0.78); /* translucent obsidian bar (static blur, never animated) */
-  --nav-bg-solid: #161618;
+  --nav-bg-dark: rgb(22 22 24 / 0.78); /* translucent obsidian bar over dark chapters (static blur) */
+  --nav-bg-dark-solid: #161618;
+  --nav-bg-light: rgb(251 251 253 / 0.78); /* frosted bar over light chapters; ink 16:1, muted 4.9:1 on #fbfbfd */
+  --nav-bg-light-solid: #fbfbfd;
   --book-cover: #111113;
   --book-cover-ink: #f5f5f7;
   --book-cover-muted: #a1a1a6;
@@ -240,6 +242,8 @@
   --accent-ink: var(--surface-light-0);
   --color-surface-1: var(--surface-light-2);
   --color-surface-2: var(--surface-light-0);
+  --nav-bg: var(--nav-bg-light);
+  --nav-bg-solid: var(--nav-bg-light-solid);
 }
 [data-surface="light-0"] { --color-canvas: var(--surface-light-0); --color-surface-1: var(--surface-light-2); }
 [data-surface="light-1"] { --color-canvas: var(--surface-light-1); }
@@ -257,6 +261,8 @@
   --color-surface-1: var(--surface-dark-2);
   --color-surface-2: var(--surface-dark-3);
   --color-success: var(--success-on-dark);
+  --nav-bg: var(--nav-bg-dark);
+  --nav-bg-solid: var(--nav-bg-dark-solid);
 }
 [data-surface="dark-0"] { --color-canvas: var(--surface-dark-0); }
 [data-surface="dark-1"] { --color-canvas: var(--surface-dark-1); }

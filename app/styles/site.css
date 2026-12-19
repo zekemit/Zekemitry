@@ -19,6 +19,7 @@ cite { font-style: normal; }
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   border-block-end: 1px solid var(--color-hairline);
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
 }
 @media (prefers-reduced-transparency: reduce) {
   .nav { background: var(--nav-bg-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -90,11 +91,11 @@ cite { font-style: normal; }
 }
 
 /* ---------- Hero ---------- */
-/* Content-height hero: identity on the left, proof ledger on the right, both bottom-aligned, so there is
- * no dead band between the actions and the proof. Phone/tablet: one column, proof below. */
+/* Content-height hero: identity on the left, chapter index on the right, both bottom-aligned, so there is
+ * no dead band between the actions and the index. Phone/tablet: one column, index below. */
 .hero { padding-block: calc(var(--header-h) + var(--space-9)) var(--space-section); }
 .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; }
-.hero-copy { grid-column: 1 / span 8; }
+.hero-copy { grid-column: 1 / span 7; }
 .hero-eyebrow { margin-block-end: var(--space-4); }
 /* Circular avatar beside the name, sized to the name (1.05em of --step-6). Static, never animates.
  * Inset hairline keeps the near-white backdrop off #fbfbfd. */
@@ -114,18 +115,38 @@ cite { font-style: normal; }
 .avatar img { object-fit: cover; }
 .hero-claim { color: var(--color-ink-muted); max-inline-size: 13ch; margin-block-start: var(--space-3); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); margin-block-start: var(--space-7); }
-.proof { grid-column: 9 / span 4; display: flex; flex-direction: column; }
-.proof-item { display: flex; flex-direction: column; gap: var(--space-2); padding-block: var(--space-4); border-block-start: 1px solid var(--color-hairline); }
-.proof-item:last-child { padding-block-end: 0; }
-.proof-item dd { display: flex; flex-direction: column; gap: var(--space-1); }
-.proof-cap { font-size: var(--step--1); color: var(--color-ink-muted); }
+/* Chapter index: hairline-separated anchor rows, 44px+ targets. Chevron nudge is transform-only and
+ * only for pointers that hover and visitors who have not asked for reduced motion. */
+.toc { grid-column: 8 / span 5; }
+.toc-list { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--color-hairline); }
+.toc-list li { border-block-end: 1px solid var(--color-hairline); }
+.toc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 44px;
+  padding-block: var(--space-4);
+  color: var(--color-ink);
+}
+.toc-text { display: flex; flex-direction: column; gap: var(--space-1); min-inline-size: 0; }
+.toc-eyebrow { color: var(--color-ink-muted); }
+.toc-title { font-size: var(--step-1); font-weight: var(--weight-display); letter-spacing: -0.01em; line-height: 1.2; transition: color var(--dur-ui) var(--ease-out); }
+.toc-line { font-size: var(--step--1); line-height: 1.45; color: var(--color-ink-muted); }
+.toc-chev { flex: none; font-size: var(--step-2); line-height: 1; color: var(--color-ink-muted); transition: color var(--dur-ui) var(--ease-out); }
+.toc-row:hover .toc-chev, .toc-row:focus-visible .toc-chev, .toc-row:hover .toc-title { color: var(--accent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .toc-chev { transition: color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out); }
+  .toc-row:hover .toc-chev, .toc-row:focus-visible .toc-chev { transform: translateX(4px); }
+}
 @media (max-width: 1024px) {
-  .hero-copy, .proof { grid-column: 1 / -1; }
-  .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-6); margin-block-start: var(--space-9); }
+  .hero-copy, .toc { grid-column: 1 / -1; }
+  .toc { margin-block-start: var(--space-8); }
 }
 @media (max-width: 640px) {
   .hero { padding-block-start: calc(var(--header-h) + var(--space-8)); }
-  .proof { grid-template-columns: 1fr; margin-block-start: var(--space-8); }
+  .toc { margin-block-start: var(--space-7); }
+  .toc-row { padding-block: var(--space-3); }
 }
 
 /* ---------- Thesis ---------- */
