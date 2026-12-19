@@ -20,12 +20,12 @@ import { golfLoop, person, photos } from "../lib/content";
       </ol>
       <p class="t-mono muted loop-repeat">Then repeat.</p>
     </article>
-    <Photo class="photo-action" photo={photos.hockey} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 28rem, 384px" />
     <article class="ath-row ath-hockey" data-reveal aria-labelledby="hockey-title">
       <h3 id="hockey-title" class="t-eyebrow">Hockey</h3>
       <p class="t-title">Club and school hockey.</p>
       <p class="ath-copy muted">Club hockey for the {person.club}, alongside school hockey at {person.school}.</p>
     </article>
+    <Photo class="photo-action" photo={photos.hockey} sizes="(max-width: 1024px) calc(100vw - 48px), 700px" />
     <article class="ath-row ath-xc" data-reveal aria-labelledby="xc-title">
       <h3 id="xc-title" class="t-eyebrow">Cross country</h3>
       <p class="t-title">USATF Cross Country Nationals.</p>

@@ -38,7 +38,7 @@ Set the repo secret `PRIVACY_DENYLIST` (comma-separated: street, client names, a
 
 ## Photos
 
-Circular portrait in the hero (`zeke-mitry-avatar-<w>`, a 1.15x head-and-shoulders crop; it is the desktop LCP image, so it loads eager with high priority and never animates), hockey action shot in Athletics (`zeke-mitry-hockey-<w>`), and the full square `zeke-mitry-portrait-1200.webp` for Person JSON-LD. All live in `public/media/`. Originals never enter the repo: keep them outside it and run
+Circular avatar beside the name in the hero (`zeke-mitry-avatar-<w>`, a 1.15x head-and-shoulders crop sized to the name; the claim text is the LCP, so the avatar is lazy with no fetchpriority and never animates), hockey action shot in Athletics (`zeke-mitry-hockey-<w>`), and the full square `zeke-mitry-portrait-1200.webp` for Person JSON-LD. All live in `public/media/`. Originals never enter the repo: keep them outside it and run
 
 ```bash
 node scripts/build-photos.mjs --portrait <path/to/portrait.jpg> --hockey <path/to/hockey.jpg>

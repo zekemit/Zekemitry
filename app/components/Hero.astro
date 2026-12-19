@@ -3,26 +3,27 @@ import { person, photos } from "../lib/content";
 
 const a = photos.avatar;
 const srcset = (ext: string) => a.widths.map((w) => `${a.base}-${w}.${ext} ${w}w`).join(", ");
-// Desktop: large circle beside the name. Tablet/phone: compact avatar above it (sizes match site.css).
-const sizes = "(min-width: 1025px) 384px, (min-width: 641px) 128px, 104px";
+// Avatar sits beside the name at 1.05x the name's font size (--step-6 clamps 48–92px; sizes match site.css).
+// The claim text is the LCP element at every width, so the image is lazy per the photo rules.
+const sizes = "(min-width: 1025px) 96px, 64px";
 ---
 <section class="hero" id="top" data-surface="light-1" aria-labelledby="hero-title">
   <div class="container hero-grid">
-    <div class="hero-top">
-      <figure class="avatar">
-        <picture>
-          <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
-          <img src={`${a.base}-${a.fallback}.webp`} srcset={srcset("webp")} sizes={sizes} width={a.fallback} height={a.fallback} loading="eager" fetchpriority="high" decoding="async" alt={a.alt} />
-        </picture>
-      </figure>
-      <div class="hero-copy">
-        <p class="t-eyebrow hero-eyebrow">{person.locality}, {person.region}</p>
+    <div class="hero-copy">
+      <p class="t-eyebrow hero-eyebrow">{person.locality}, {person.region}</p>
+      <div class="hero-id">
+        <figure class="avatar">
+          <picture>
+            <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+            <img src={`${a.base}-240.webp`} srcset={srcset("webp")} sizes={sizes} width="240" height="240" loading="lazy" decoding="async" alt={a.alt} />
+          </picture>
+        </figure>
         <h1 id="hero-title" class="t-display-xl t-tension hero-name">Zeke Mitry.</h1>
-        <p class="t-display hero-claim">{person.claim}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#innocloud">See the work</a>
-          <a class="link-arrow" href="#connect">Get in touch <span aria-hidden="true">›</span></a>
-        </div>
+      </div>
+      <p class="t-display hero-claim">{person.claim}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#innocloud">See the work</a>
+        <a class="link-arrow" href="#connect">Get in touch <span aria-hidden="true">›</span></a>
       </div>
     </div>
     <dl class="proof" aria-label="Proof">
