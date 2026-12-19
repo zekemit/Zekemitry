@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env*
+!.env.example
+.dev.vars
+playwright-report/
+test-results/
+gate*.json
+dist-preview/
+dist-production/

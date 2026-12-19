@@ -1,0 +1,17 @@
+---
+import { book } from "../lib/content";
+import BookStage from "./BookStage.astro";
+---
+<section class="chapter" id="book" data-surface="light-2" aria-labelledby="book-title">
+  <div class="container chapter-head">
+    <p class="t-eyebrow">03 · The book</p>
+    <h2 id="book-title" class="t-display"><cite class="book-cite">{book.title}.</cite></h2>
+    <p class="badge badge-forthcoming">{book.badge}</p>
+  </div>
+  <div class="scene scene-book" data-scene data-scene-priority="3" data-scene-purpose="Let the argument arrive the way a book is picked up and opened.">
+    <div data-scene-motion>
+      <div class="scene-stage" data-scene-stage><BookStage /></div>
+    </div>
+    <div class="scene-still" data-scene-static><BookStage /></div>
+  </div>
+</section>

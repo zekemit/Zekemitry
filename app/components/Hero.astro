@@ -1,0 +1,28 @@
+---
+import { person } from "../lib/content";
+---
+<section class="hero" id="top" data-surface="light-1" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <p class="t-eyebrow hero-eyebrow">{person.locality}, {person.region}</p>
+    <h1 id="hero-title" class="t-display-xl t-tension hero-name">Zeke Mitry.</h1>
+    <p class="t-display hero-claim">{person.claim}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#innocloud">See the work</a>
+      <a class="link-arrow" href="#connect">Get in touch <span aria-hidden="true">›</span></a>
+    </div>
+    <dl class="proof" aria-label="Proof">
+      <div class="proof-item">
+        <dt class="t-eyebrow">innocloud.com</dt>
+        <dd><span class="t-title num">100</span><span class="proof-cap">Lighthouse performance, desktop</span></dd>
+      </div>
+      <div class="proof-item">
+        <dt class="t-eyebrow">Mac</dt>
+        <dd><span class="t-title num">875</span><span class="proof-cap">Tests passing, 0 failed</span></dd>
+      </div>
+      <div class="proof-item">
+        <dt class="t-eyebrow">The book</dt>
+        <dd><span class="t-title">Complete</span><span class="proof-cap">Manuscript, <cite>Trained to Be Obsolete</cite></span></dd>
+      </div>
+    </dl>
+  </div>
+</section>

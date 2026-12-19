@@ -1,0 +1,21 @@
+---
+import { links } from "../lib/content";
+import MacStage from "./MacStage.astro";
+---
+<section class="chapter" id="mac" data-surface="dark-0" aria-labelledby="mac-title">
+  <div class="container chapter-head">
+    <p class="t-eyebrow">02 · Mac, systems and AI</p>
+    <h2 id="mac-title" class="t-display">A personal AI agent built to fail closed.</h2>
+    <p class="t-lead muted chapter-lead">Self-hosted and privacy-hardened. Health telemetry never leaves the machine, every model call is zero-retention, and spending stops at a hard cap.</p>
+    <p class="t-mono muted chapter-role">Sole builder and systems engineer. Private codebase, live engineering showcase.</p>
+  </div>
+  <div class="scene scene-mac" data-scene data-scene-purpose="Show privacy as architecture you can inspect, built from the foundation up.">
+    <div data-scene-motion>
+      <div class="scene-stage" data-scene-stage><MacStage /></div>
+    </div>
+    <div class="scene-still" data-scene-static><MacStage /></div>
+  </div>
+  <div class="container chapter-foot chapter-foot-solo">
+    <a class="btn btn-primary" href={links.mac}>See the live showcase <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import { book, person } from "../lib/content";
+---
+<div class="container book-grid">
+  <div class="book-wrap">
+    <div class="book" role="img" aria-label={`Book cover: ${book.title}, by ${person.name}`}>
+      <div class="book-face book-cover" aria-hidden="true">
+        <span class="bc-author">{person.name}</span>
+        <span class="bc-title">{book.title}</span>
+        <span class="bc-rule"></span>
+        <span class="bc-sub">{book.subtitle[0]}</span>
+      </div>
+      <div class="book-face book-spine" aria-hidden="true"><span>{book.title}</span></div>
+      <div class="book-face book-pages" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="book-text">
+    <p class="t-heading book-sub">{book.subtitle[0]}.</p>
+    <p class="t-lead muted book-sub2">{book.subtitle[1]}.</p>
+    <p class="book-thesis">{book.thesis}</p>
+    <p class="t-mono muted book-meta">Sole author and self-publisher. {book.status}</p>
+  </div>
+</div>

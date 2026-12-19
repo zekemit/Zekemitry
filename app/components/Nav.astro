@@ -1,0 +1,14 @@
+---
+import { nav } from "../lib/content";
+---
+<header class="nav" data-surface="dark-0">
+  <div class="container nav-inner">
+    <a class="nav-mark" href="#top" aria-label="Zeke Mitry, back to top">Zeke Mitry</a>
+    <nav aria-label="Chapters">
+      <ul class="nav-links">
+        {nav.map((n) => <li><a href={`#${n.id}`} data-nav-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#connect">Contact</a>
+  </div>
+</header>

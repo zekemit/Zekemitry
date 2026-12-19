@@ -1,0 +1,27 @@
+---
+import { mac } from "../lib/content";
+---
+<div class="container mac-grid">
+  <ol class="layers" aria-label="System layers, top to bottom">
+    {mac.layers.map((l) => (
+      <li class="layer">
+        <span class="layer-tag t-mono" aria-hidden="true">{l.tag}</span>
+        <span class="layer-text"><span class="layer-title">{l.title}</span><span class="layer-detail">{l.detail}</span></span>
+      </li>
+    ))}
+  </ol>
+  <div class="mac-side">
+    <figure class="terminal">
+      <figcaption class="terminal-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-mono">Verification summary</span></figcaption>
+      <ul class="terminal-lines">
+        {mac.checks.map((c) => (
+          <li class="tl"><span class="tl-ok" aria-hidden="true">✓</span><span class="tl-name">{c.name}</span><span class="tl-result">{c.result}</span></li>
+        ))}
+      </ul>
+    </figure>
+    <div class="mac-next">
+      <span class="badge">In progress</span>
+      <p class="t-small muted">Next: {mac.next}</p>
+    </div>
+  </div>
+</div>

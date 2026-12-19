@@ -1,0 +1,65 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/reveal.css";
+import "../styles/motion-parity.css";
+import "../styles/site.css";
+import "../styles/scenes.scroll.css";
+import { person, links } from "../lib/content";
+
+interface Props { title: string; description: string; path?: string }
+const { title, description, path = "/" } = Astro.props;
+const env = import.meta.env.SITE_ENV;
+const origin = import.meta.env.SITE_ORIGIN;
+const canonical = new URL(path, origin).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${origin}/#person`,
+      name: person.name,
+      url: `${origin}/`,
+      email: `mailto:${person.email}`,
+      jobTitle: "Founder & Lead Engineer",
+      worksFor: { "@type": "Organization", name: "InnoCloud Web Studio", url: links.innocloud },
+      address: { "@type": "PostalAddress", addressLocality: person.locality, addressRegion: person.region, addressCountry: "US" },
+      sameAs: [links.linkedin],
+      knowsAbout: ["Web engineering", "Cloudflare Workers", "AI systems", "Golf", "Ice hockey", "Cross country running"],
+    },
+    { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: person.name, publisher: { "@id": `${origin}/#person` } },
+  ],
+};
+---
+<!doctype html>
+<html lang="en" data-tracking="slide">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {env === "preview" ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href="/fonts/inter-opsz.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fbfbfd" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", origin).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zeke Mitry. Engineer, author, athlete. Pittsburgh, PA." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body data-surface="light-1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      import "../lib/site.ts";
+    </script>
+  </body>
+</html>
