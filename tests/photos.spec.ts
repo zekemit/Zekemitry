@@ -2,7 +2,7 @@
  * Photo + identity content invariants. Run after `npm run build:both`.
  * - every exported photo is metadata-free (EXIF, XMP, IPTC, ICC, GPS, device tags)
  * - raw/unstripped originals (IMG_*, HEIC, camera JPEGs) never reach git or a build
- * - hero avatar: explicit size, eager + high priority (it is the desktop LCP); hockey: explicit size, lazy
+ * - hero avatar: explicit size, lazy with no fetchpriority (the claim text is the LCP at every width); hockey: explicit size, lazy
  * - Person JSON-LD carries the portrait + school affiliation and stays free of address/phone
  */
 import { test, expect } from "@playwright/test";
@@ -65,8 +65,8 @@ for (const [env, b] of Object.entries(builds)) {
       }
       const avatar = imgs.find((t) => t.includes("zeke-mitry-avatar-"))!;
       expect(avatar).toContain(`alt="${PORTRAIT_ALT}"`);
-      expect(avatar).toContain('loading="eager"');
-      expect(avatar).toContain('fetchpriority="high"');
+      expect(avatar).toContain('loading="lazy"');
+      expect(avatar).not.toContain("fetchpriority");
       const hockey = imgs.find((t) => t.includes("zeke-mitry-hockey-"))!;
       expect(hockey).toContain(`alt="${HOCKEY_ALT}"`);
       expect(hockey).toContain('loading="lazy"');
