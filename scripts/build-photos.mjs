@@ -13,8 +13,11 @@ const OUT = "public/media";
 mkdirSync(OUT, { recursive: true });
 
 const jobs = [
-  // 1:1, face centred, full headroom kept (no crop: the source is already square)
-  { src: args.portrait, name: "zeke-mitry-portrait", widths: [400, 800, 1200], crop: null, webp: 80, avif: 58 },
+  // Circular hero avatar: square crop zoomed 1.15x, centred, anchored 30% down, so hair keeps its headroom
+  // and the tie knot sits on the circle's lower edge. Crop only; pixels are not altered.
+  { src: args.portrait, name: "zeke-mitry-avatar", widths: [240, 480, 800], crop: "avatar", webp: 82, avif: 60 },
+  // Full, uncropped square for Person JSON-LD `image` (one WebP is enough for crawlers)
+  { src: args.portrait, name: "zeke-mitry-portrait", widths: [1200], crop: null, webp: 80, avif: null },
   // 4:3, anchored to the top so helmet, crest and both stick ends stay in frame; trims ice from the bottom only
   { src: args.hockey, name: "zeke-mitry-hockey", widths: [480, 960, 1440], crop: "4:3", webp: 78, avif: 55 },
 ];
@@ -24,17 +27,22 @@ for (const j of jobs) {
   const { width, height } = await sharp(j.src).metadata();
   let base = sharp(j.src).rotate(); // apply any orientation tag to the pixels before it is dropped
   let h = height;
-  if (j.crop === "4:3") {
+  let w0 = width;
+  if (j.crop === "avatar") {
+    const side = Math.round(Math.min(width, height) / 1.15);
+    base = base.extract({ left: Math.round((width - side) / 2), top: Math.round((height - side) * 0.3), width: side, height: side });
+    w0 = h = side;
+  } else if (j.crop === "4:3") {
     h = Math.round((width * 3) / 4);
     base = base.extract({ left: 0, top: 0, width, height: h });
   }
   const buf = await base.toBuffer();
   for (const w of j.widths) {
     const img = sharp(buf).resize({ width: w });
-    const outH = Math.round((w * h) / width);
+    const outH = Math.round((w * h) / w0);
     await img.clone().webp({ quality: j.webp, effort: 6 }).toFile(`${OUT}/${j.name}-${w}.webp`);
-    await img.clone().avif({ quality: j.avif, effort: 6 }).toFile(`${OUT}/${j.name}-${w}.avif`);
-    for (const ext of ["webp", "avif"]) {
+    if (j.avif) await img.clone().avif({ quality: j.avif, effort: 6 }).toFile(`${OUT}/${j.name}-${w}.avif`);
+    for (const ext of j.avif ? ["webp", "avif"] : ["webp"]) {
       const f = `${OUT}/${j.name}-${w}.${ext}`;
       const m = await sharp(f).metadata();
       const leaks = ["exif", "xmp", "iptc", "icc", "tifftagPhotoshop"].filter((k) => m[k]);
