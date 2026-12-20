@@ -18,7 +18,7 @@ const APPROVED_LINKS = new Set([
   "mailto:zeke@innocloud.com",
 ]);
 const SELF = /^https:\/\/(zekemitry\.com|zeke\.innocloud\.net)(\/|$)/;
-const ALLOWED_DOLLAR = /\$5 soft and \$10 hard monthly cap/g;
+const ALLOWED_DOLLAR = /A warning at \$5 a month and a full stop at \$10/g;
 
 const PATTERNS = [
   ["handicap number", /\b(handicap|hcp|index)\b[^.<\n]{0,24}?[+-]?\d{1,2}(\.\d)?\b/i],

@@ -78,7 +78,7 @@ for (const [env, b] of Object.entries(builds)) {
       expect(text).toContain("Student at Shady Side Academy.");
       expect(text).toContain("Club hockey for the Pittsburgh Vengeance, alongside school hockey at Shady Side Academy.");
       expect(text).toContain("Working toward scratch.");
-      expect(text).toContain("USATF Cross Country Nationals.");
+      expect(text).toContain("USA Track &amp; Field Cross Country Nationals.");
       expect(text).not.toMatch(/handicap|\bindex\b.*\d|\+?\d\.\d\s*hcp/i);
       expect(text).not.toMatch(/jersey number|#\s?7\b|roster link|schedule/i);
     });

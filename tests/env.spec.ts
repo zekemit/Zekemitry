@@ -70,7 +70,7 @@ for (const [env, b] of Object.entries(builds)) {
     test("content invariants from the dossier", () => {
       const html = read(b.dir, "index.html");
       expect(html).toContain("Zeke Mitry.");
-      expect(html).toContain("Forthcoming on Amazon KDP");
+      expect(html).toContain("Forthcoming on Amazon");
       expect(html).toContain('href="mailto:zeke@innocloud.com"');
       expect(html).not.toMatch(/amazon\.com\//i); // no fabricated store link
       expect(html).not.toMatch(/handicap/i);
