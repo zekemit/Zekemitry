@@ -6,13 +6,13 @@ import { golfLoop, person, photos } from "../lib/content";
   <div class="container chapter-head">
     <p class="t-eyebrow">04 · Athletics and discipline</p>
     <h2 id="ath-title" class="t-display">Same method. Different field.</h2>
-    <p class="t-lead muted chapter-lead">Measure, adjust, repeat. It works on a launch monitor the same way it works in a test suite.</p>
+    <p class="t-lead muted chapter-lead">Measure, adjust, repeat. It works the same on a golf radar as it does in a software test.</p>
   </div>
   <div class="container ath-grid">
     <article class="ath-golf" data-reveal aria-labelledby="golf-title">
       <h3 id="golf-title" class="t-eyebrow">Golf</h3>
       <p class="t-section">Working toward scratch.</p>
-      <p class="ath-copy muted">Private coaching plus radar-verified indoor practice. Data over ego.</p>
+      <p class="ath-copy muted">Scratch means playing to par. Getting there takes private coaching and indoor practice checked by radar. Data over ego.</p>
       <ol class="loop" aria-label="Practice loop">
         {golfLoop.map((s, i) => (
           <li class="loop-step"><span class="t-mono muted">0{i + 1}</span><span class="loop-name">{s.step}</span><span class="loop-detail muted">{s.detail}</span></li>
@@ -28,7 +28,7 @@ import { golfLoop, person, photos } from "../lib/content";
     <Photo class="photo-action" photo={photos.hockey} sizes="(max-width: 1024px) calc(100vw - 48px), 700px" />
     <article class="ath-row ath-xc" data-reveal aria-labelledby="xc-title">
       <h3 id="xc-title" class="t-eyebrow">Cross country</h3>
-      <p class="t-title">USATF Cross Country Nationals.</p>
+      <p class="t-title">USA Track &amp; Field Cross Country Nationals.</p>
       <p class="ath-copy muted">Competed at the national championship.</p>
     </article>
   </div>

@@ -15,7 +15,7 @@ export const person = {
   club: "Pittsburgh Vengeance",
   claim: "I build things that hold up.",
   description:
-    "Zeke Mitry builds websites and systems software, wrote Trained to Be Obsolete, and competes in golf, hockey and cross country. Based in Pittsburgh, PA.",
+    "Zeke Mitry builds websites and software, wrote Trained to Be Obsolete, and competes in golf, hockey and cross country. Based in Pittsburgh, PA.",
 } as const;
 
 export const links = {
@@ -34,63 +34,63 @@ export const innocloud = {
     { label: "SEO", qualifier: "", value: "100" },
   ],
   specs: [
-    { value: "A+", label: "SecurityHeaders" },
-    { value: "0", label: "Schema.org errors" },
-    { value: "3/3", label: "Agentic Browsing" },
-    { value: "50/50", label: "Pre-deploy QA" },
+    { value: "A+", label: "SecurityHeaders grade" },
+    { value: "0", label: "Search-data errors (Schema.org)" },
+    { value: "3/3", label: "AI-agent browsing checks" },
+    { value: "50/50", label: "Quality checks before launch" },
     { value: "21/21", label: "Security checks" },
   ],
   stack: [
-    ["Pages", "Next.js static generation, TypeScript"],
-    ["Hosting", "Cloudflare Workers Static Assets"],
-    ["Content", "Optional /admin editor on KV or Durable Objects, static JSON fallback"],
-    ["Forms", "Turnstile and Resend"],
-    ["QA gates", "Playwright, axe-core, Lighthouse"],
-    ["Design system", "About 95 rules"],
+    ["Pages", "Built ahead of time with Next.js and TypeScript, so they load fast"],
+    ["Hosting", "Cloudflare, served from servers around the world"],
+    ["Content", "Optional page where owners edit their own text, with a saved backup copy if live data cannot load"],
+    ["Forms", "Spam protection (Cloudflare Turnstile) and email delivery (Resend)"],
+    ["Quality checks", "Automated browser tests (Playwright), accessibility checks (axe-core) and Google Lighthouse"],
+    ["Design system", "About 95 written design rules"],
   ],
 } as const;
 
 export const mac = {
   layers: [
-    { tag: "L5", title: "Model routing", detail: "Gemini Interactions API, zero retention (store: false)." },
-    { tag: "L4", title: "Budget governor", detail: "$5 soft and $10 hard monthly cap, thought tokens included." },
-    { tag: "L3", title: "PII scrubbing", detail: "Fails closed. If scrubbing fails, nothing is sent." },
-    { tag: "L2", title: "Health telemetry", detail: "Stays on the machine. Zero cloud egress." },
-    { tag: "L1", title: "OS partition isolation", detail: "Services isolated at the OS level, 12 managed systemd units." },
+    { tag: "L5", title: "Choosing the AI model", detail: "Requests go to Google Gemini (Interactions API), set so no copy is kept." },
+    { tag: "L4", title: "Spending limit", detail: "A warning at $5 a month and a full stop at $10, counting the AI's thinking too." },
+    { tag: "L3", title: "Removing personal details", detail: "Personal details are stripped out before anything is sent. If that step fails, nothing is sent." },
+    { tag: "L2", title: "Health data", detail: "Stays on the machine. Nothing is sent to the cloud." },
+    { tag: "L1", title: "Walled-off services", detail: "Each part runs in its own separate space on the operating system. 12 background services, all managed." },
   ],
   checks: [
     { name: "tests", result: "875 passed, 0 failed" },
-    { name: "harness", result: "129/129 verification IDs green" },
-    { name: "mutations", result: "14/14 killed: security, routing, cost" },
-    { name: "injections", result: "0/90 accepted" },
-    { name: "boundaries", result: "0 dependency violations" },
-    { name: "services", result: "12 systemd units managed" },
+    { name: "checks", result: "129/129 passing" },
+    { name: "planted bugs", result: "14/14 caught: security, model choice, cost" },
+    { name: "attacks", result: "0/90 worked" },
+    { name: "code rules", result: "0 broken" },
+    { name: "services", result: "12 running and managed" },
   ],
-  next: "Bounded offline self-improvement loop, gated by a 50/30/20 visible, hidden and frozen split, promoted only by a human at the CLI.",
+  next: "a limited, offline way for it to improve itself. Its tests are split 50/30/20 into ones it can see, ones hidden from it, and ones that never change. Only a person can approve a change.",
 } as const;
 
 export const book = {
   title: "Trained to Be Obsolete",
   subtitle: ["Escaping the Assembly Line and Architecting the Future", "Why Schools Are Training Bricklayers in an Age of AI Architects"],
   thesis:
-    "A direct, constructive case against industrial-era schooling and compliance-only AI rules. It respects the educators doing the work, and it argues for teaching AI literacy on principle.",
-  status: "Manuscript complete and print-formatted.",
-  badge: "Forthcoming on Amazon KDP",
+    "A direct, constructive case against schooling designed for the factory era, and against AI rules that focus only on compliance, not teaching. It respects the educators doing the work, and it argues for teaching students how AI works.",
+  status: "The manuscript is complete and laid out for print.",
+  badge: "Forthcoming on Amazon",
 } as const;
 
 export const golfLoop = [
-  { step: "Measure", detail: "Launch monitor data" },
+  { step: "Measure", detail: "Radar data from every shot" },
   { step: "Review", detail: "High-speed swing video" },
-  { step: "Calibrate", detail: "TrackMan-verified numbers" },
+  { step: "Adjust", detail: "Numbers checked on TrackMan" },
   { step: "Coach", detail: "Private coaching on what the data shows" },
 ] as const;
 
 /** Hero chapter index: one verified line per chapter, in page order. Metrics live inside the chapters. */
 export const chapterIndex = [
-  { id: "innocloud", eyebrow: "Studio · Live", title: "InnoCloud Web Studio", line: "Custom static-edge websites that small businesses actually own." },
-  { id: "mac", eyebrow: "Systems · AI", title: "Mac", line: "A self-hosted personal AI agent isolated at the operating-system level." },
-  { id: "book", eyebrow: "Book · Forthcoming", title: "Trained to Be Obsolete", line: "A direct case for teaching AI literacy in schools." },
-  { id: "athletics", eyebrow: "Athletics", title: "Golf, hockey and cross country", line: "Working toward scratch, club and school hockey, USATF Nationals." },
+  { id: "innocloud", eyebrow: "Studio · Live", title: "InnoCloud Web Studio", line: "Fast custom websites that small businesses actually own." },
+  { id: "mac", eyebrow: "Systems · AI", title: "Mac", line: "A personal AI assistant I run on my own computer, kept separate from everything else on it." },
+  { id: "book", eyebrow: "Book · Forthcoming", title: "Trained to Be Obsolete", line: "A direct case for teaching students how AI works." },
+  { id: "athletics", eyebrow: "Athletics", title: "Golf, hockey and cross country", line: "Working toward scratch golf, club and school hockey, national cross country." },
 ] as const;
 
 export const nav = [

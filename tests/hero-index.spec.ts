@@ -34,7 +34,7 @@ for (const [name, dir] of Object.entries(builds)) {
     test("hero no longer carries the stat strip; chapters keep the verified metrics", () => {
       expect(hero).not.toContain('class="proof"');
       expect(hero).not.toContain("Lighthouse performance, desktop");
-      for (const fact of ["A+", "SecurityHeaders", "875 passed, 0 failed", "14/14 killed", "0/90 accepted", "Manuscript complete"]) {
+      for (const fact of ["A+", "SecurityHeaders grade", "875 passed, 0 failed", "14/14 caught", "0/90 worked", "manuscript is complete"]) {
         expect(html, `chapter keeps ${fact}`).toContain(fact);
       }
     });
