@@ -54,7 +54,7 @@ export const mac = {
   layers: [
     { tag: "L5", title: "Model routing", detail: "Gemini Interactions API, zero retention (store: false)." },
     { tag: "L4", title: "Budget governor", detail: "$5 soft and $10 hard monthly cap, thought tokens included." },
-    { tag: "L3", title: "PII scrubbing", detail: "Fails closed. If scrubbing fails, nothing is sent." },
+    { tag: "L3", title: "PII scrubbing", detail: "If the scrubbing step fails, nothing is sent." },
     { tag: "L2", title: "Health telemetry", detail: "Stays on the machine. Zero cloud egress." },
     { tag: "L1", title: "OS partition isolation", detail: "Services isolated at the OS level, 12 managed systemd units." },
   ],
