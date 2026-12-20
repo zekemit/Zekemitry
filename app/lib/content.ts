@@ -85,6 +85,14 @@ export const golfLoop = [
   { step: "Coach", detail: "Private coaching on what the data shows" },
 ] as const;
 
+/** Hero chapter index: one verified line per chapter, in page order. Metrics live inside the chapters. */
+export const chapterIndex = [
+  { id: "innocloud", eyebrow: "Studio · Live", title: "InnoCloud Web Studio", line: "Custom static-edge websites that small businesses actually own." },
+  { id: "mac", eyebrow: "Systems · AI", title: "Mac", line: "A self-hosted personal AI agent isolated at the operating-system level." },
+  { id: "book", eyebrow: "Book · Forthcoming", title: "Trained to Be Obsolete", line: "A direct case for teaching AI literacy in schools." },
+  { id: "athletics", eyebrow: "Athletics", title: "Golf, hockey and cross country", line: "Working toward scratch, club and school hockey, USATF Nationals." },
+] as const;
+
 export const nav = [
   { id: "innocloud", label: "Work" },
   { id: "mac", label: "Mac" },
